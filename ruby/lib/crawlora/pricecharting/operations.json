@@ -1,0 +1,444 @@
+{
+  "platform": "pricecharting",
+  "operationCount": 6,
+  "operationIds": [
+    "pricecharting-big-movers",
+    "pricecharting-categories",
+    "pricecharting-console",
+    "pricecharting-price-history",
+    "pricecharting-product",
+    "pricecharting-search"
+  ],
+  "methods": {
+    "big_movers": "pricecharting-big-movers",
+    "categories": "pricecharting-categories",
+    "console": "pricecharting-console",
+    "price_history": "pricecharting-price-history",
+    "product": "pricecharting-product",
+    "search": "pricecharting-search"
+  },
+  "operations": {
+    "pricecharting-big-movers": {
+      "id": "pricecharting-big-movers",
+      "method": "GET",
+      "path": "/pricecharting/big-movers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "video-games",
+            "coins",
+            "comic-books",
+            "funko-pops",
+            "pokemon-cards",
+            "dragon-ball-cards",
+            "lorcana-cards",
+            "magic-cards",
+            "marvel-cards",
+            "one-piece-cards",
+            "star-wars-cards",
+            "yugioh-cards",
+            "garbage-pail-cards",
+            "other-tcg-cards",
+            "other-cards",
+            "lego-sets"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "dollar-increase",
+            "dollar-decrease",
+            "percent-increase",
+            "percent-decrease"
+          ]
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "japan",
+            "ntsc",
+            "pal"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Report category; default video-games",
+          "enum": [
+            "video-games",
+            "coins",
+            "comic-books",
+            "funko-pops",
+            "pokemon-cards",
+            "dragon-ball-cards",
+            "lorcana-cards",
+            "magic-cards",
+            "marvel-cards",
+            "one-piece-cards",
+            "star-wars-cards",
+            "yugioh-cards",
+            "garbage-pail-cards",
+            "other-tcg-cards",
+            "other-cards",
+            "lego-sets"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "pokemon-cards"
+        },
+        {
+          "description": "Order: dollar-increase (default), dollar-decrease, percent-increase or percent-decrease",
+          "enum": [
+            "dollar-increase",
+            "dollar-decrease",
+            "percent-increase",
+            "percent-decrease"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "dollar-increase"
+        },
+        {
+          "description": "Region filter, video-games only: all (default), japan, ntsc or pal",
+          "enum": [
+            "all",
+            "japan",
+            "ntsc",
+            "pal"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "all"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pricecharting-categories": {
+      "id": "pricecharting-categories",
+      "method": "GET",
+      "path": "/pricecharting/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category slug from the category list, for example pokemon-cards; omit for the category list",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "pokemon-cards"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pricecharting-console": {
+      "id": "pricecharting-console",
+      "method": "GET",
+      "path": "/pricecharting/console",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "console",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "popularity",
+            "highest-price",
+            "lowest-price",
+            "name"
+          ]
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Console or set slug from pricecharting-categories, for example pokemon-base-set or nes",
+          "in": "query",
+          "name": "console",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemon-base-set"
+        },
+        {
+          "description": "Ordering; defaults to popularity",
+          "enum": [
+            "popularity",
+            "highest-price",
+            "lowest-price",
+            "name"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "highest-price"
+        },
+        {
+          "description": "The previous response's next_cursor; omit for the first page",
+          "in": "query",
+          "name": "cursor",
+          "type": "integer",
+          "x-example": 150
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pricecharting-price-history": {
+      "id": "pricecharting-price-history",
+      "method": "GET",
+      "path": "/pricecharting/price-history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "console",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PriceCharting product id from pricecharting-search or pricecharting-console (costs one extra request)",
+          "in": "query",
+          "name": "id",
+          "type": "integer",
+          "x-example": 630417
+        },
+        {
+          "description": "A pricecharting.com/game/<console>/<slug> product address",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.pricecharting.com/game/pokemon-base-set/charizard-4"
+        },
+        {
+          "description": "Console or set slug, used together with slug",
+          "in": "query",
+          "name": "console",
+          "type": "string",
+          "x-example": "pokemon-base-set"
+        },
+        {
+          "description": "Product slug, used together with console",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "charizard-4"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pricecharting-product": {
+      "id": "pricecharting-product",
+      "method": "GET",
+      "path": "/pricecharting/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "console",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PriceCharting product id from search or console results; costs one extra request to resolve",
+          "in": "query",
+          "name": "id",
+          "type": "integer",
+          "x-example": 630417
+        },
+        {
+          "description": "Console or set slug (for example pokemon-base-set); use with slug",
+          "in": "query",
+          "name": "console",
+          "type": "string",
+          "x-example": "pokemon-base-set"
+        },
+        {
+          "description": "Product slug from pricecharting.com/game/<console>/<slug>; use with console",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "charizard-4"
+        },
+        {
+          "description": "A pricecharting.com product page address, instead of id or console and slug",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.pricecharting.com/game/pokemon-base-set/charizard-4"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pricecharting-search": {
+      "id": "pricecharting-search",
+      "method": "GET",
+      "path": "/pricecharting/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "console_uid",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "exclude_variants",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "popularity",
+            "highest-price",
+            "name"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text, 2 to 100 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "charizard"
+        },
+        {
+          "description": "Restrict to one console or set by its console_uid (for example G10623), as returned in search results and by pricecharting-console",
+          "in": "query",
+          "name": "console_uid",
+          "type": "string",
+          "x-example": "G10623"
+        },
+        {
+          "description": "Drop variant printings such as 1st Edition",
+          "in": "query",
+          "name": "exclude_variants",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Ordering; defaults to popularity",
+          "enum": [
+            "popularity",
+            "highest-price",
+            "name"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "highest-price"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
