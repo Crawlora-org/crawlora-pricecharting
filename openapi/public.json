@@ -1,0 +1,1074 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.BigMover": {
+      "properties": {
+        "change": {
+          "description": "Change is signed: US dollars when change_unit is usd, a percentage when\nit is percent.",
+          "type": "number"
+        },
+        "console": {
+          "type": "string"
+        },
+        "console_slug": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.BigMoversResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.Category"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "change_unit": {
+          "type": "string"
+        },
+        "price_label": {
+          "description": "PriceLabel names the price column, for example Loose Price (the\nungraded price of a card).",
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.BigMover"
+          },
+          "type": "array"
+        },
+        "region": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.Category"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "consoles": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.Console"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.Category": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.Console": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.ConsoleProduct": {
+      "properties": {
+        "complete_price": {
+          "type": "number"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "loose_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "new_price": {
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.ConsoleResponse": {
+      "properties": {
+        "console": {
+          "type": "string"
+        },
+        "cursor": {
+          "type": "integer"
+        },
+        "next_cursor": {
+          "type": "integer"
+        },
+        "price_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.ConsoleProduct"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.GradeCount": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "grade": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.Population": {
+      "properties": {
+        "cgc": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.GradeCount"
+          },
+          "type": "array"
+        },
+        "psa": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.GradeCount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.PriceCell": {
+      "properties": {
+        "change": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.PriceHistoryResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "population": {
+          "$ref": "#/definitions/pricecharting.Population"
+        },
+        "product": {
+          "$ref": "#/definitions/pricecharting.ProductRef"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.PriceSeries"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.PricePoint": {
+      "properties": {
+        "date": {
+          "description": "Date is the first day of the month the price describes (YYYY-MM-DD).",
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.PriceSeries": {
+      "properties": {
+        "label": {
+          "description": "Label is the column's name on this product, for example Ungraded, Grade 9\nor PSA 10 on a card and Loose, Complete or New on a game.",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.PricePoint"
+          },
+          "type": "array"
+        },
+        "tab": {
+          "description": "Tab is the column's sales tab id, the same value as recent_sales[].tab in\npricecharting-product: used, cib, new, graded, box-only or manual-only.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.Product": {
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "console": {
+          "type": "string"
+        },
+        "console_slug": {
+          "type": "string"
+        },
+        "full_prices": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.PriceCell"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "prices": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.PriceCell"
+          },
+          "type": "array"
+        },
+        "recent_sales": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.Sale"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.ProductRef": {
+      "properties": {
+        "console": {
+          "type": "string"
+        },
+        "console_slug": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.ProductResponse": {
+      "properties": {
+        "product": {
+          "$ref": "#/definitions/pricecharting.Product"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.Sale": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "item_url": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "tab": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.SearchProduct": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "complete_price": {
+          "type": "number"
+        },
+        "console": {
+          "type": "string"
+        },
+        "console_uid": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "loose_price": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "new_price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.SearchResponse": {
+      "properties": {
+        "products": {
+          "items": {
+            "$ref": "#/definitions/pricecharting.SearchProduct"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.bigMoversResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pricecharting.BigMoversResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pricecharting.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.consoleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pricecharting.ConsoleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.priceHistoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pricecharting.PriceHistoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pricecharting.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pricecharting.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pricecharting.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/pricecharting/big-movers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns PriceCharting's Big Movers report for one category: the 100 products whose price changed most since the previous reading (the page says it is usually refreshed within the last week), with product id, name, console or set, address, current loose or ungraded price and the signed change. Choose the category (video-games, coins, comic-books, funko-pops, pokemon-cards, dragon-ball-cards, lorcana-cards, magic-cards, marvel-cards, one-piece-cards, star-wars-cards, yugioh-cards, garbage-pail-cards, other-tcg-cards, other-cards or lego-sets), the order (dollar-increase, dollar-decrease, percent-increase or percent-decrease) and, for video games, the region (all, japan, ntsc or pal). Price data is PriceCharting's; cite it with a link when you display it.",
+        "operationId": "pricecharting-big-movers",
+        "parameters": [
+          {
+            "description": "Report category; default video-games",
+            "enum": [
+              "video-games",
+              "coins",
+              "comic-books",
+              "funko-pops",
+              "pokemon-cards",
+              "dragon-ball-cards",
+              "lorcana-cards",
+              "magic-cards",
+              "marvel-cards",
+              "one-piece-cards",
+              "star-wars-cards",
+              "yugioh-cards",
+              "garbage-pail-cards",
+              "other-tcg-cards",
+              "other-cards",
+              "lego-sets"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "pokemon-cards"
+          },
+          {
+            "description": "Order: dollar-increase (default), dollar-decrease, percent-increase or percent-decrease",
+            "enum": [
+              "dollar-increase",
+              "dollar-decrease",
+              "percent-increase",
+              "percent-decrease"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "dollar-increase"
+          },
+          {
+            "description": "Region filter, video-games only: all (default), japan, ntsc or pal",
+            "enum": [
+              "all",
+              "japan",
+              "ntsc",
+              "pal"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "all"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pricecharting.bigMoversResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PriceCharting's Big Movers report",
+        "tags": [
+          "pricecharting"
+        ]
+      }
+    },
+    "/pricecharting/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists PriceCharting's categories (Pokemon Cards, Magic Cards, Video Games, Comics, Coins, Funko Pops and more) with their slugs, or, given a category, lists that category's consoles or sets with the slugs pricecharting-console takes.",
+        "operationId": "pricecharting-categories",
+        "parameters": [
+          {
+            "description": "Category slug from the category list, for example pokemon-cards; omit for the category list",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "pokemon-cards"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pricecharting.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PriceCharting categories and their consoles or sets",
+        "tags": [
+          "pricecharting"
+        ]
+      }
+    },
+    "/pricecharting/console": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the products of one PriceCharting console or set (for example a Pokemon set or a game console), 150 per page: id, name, product address, image and the loose/ungraded, complete/Grade 9 and new/PSA 10 prices. Sort by popularity, highest price, lowest price or name, and page with the returned cursor. Price data is PriceCharting's; cite it with a link when you display it.",
+        "operationId": "pricecharting-console",
+        "parameters": [
+          {
+            "description": "Console or set slug from pricecharting-categories, for example pokemon-base-set or nes",
+            "in": "query",
+            "name": "console",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemon-base-set"
+          },
+          {
+            "description": "Ordering; defaults to popularity",
+            "enum": [
+              "popularity",
+              "highest-price",
+              "lowest-price",
+              "name"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "highest-price"
+          },
+          {
+            "description": "The previous response's next_cursor; omit for the first page",
+            "in": "query",
+            "name": "cursor",
+            "type": "integer",
+            "x-example": 150
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pricecharting.consoleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the products of a PriceCharting console or set",
+        "tags": [
+          "pricecharting"
+        ]
+      }
+    },
+    "/pricecharting/price-history": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the monthly price history behind a PriceCharting product page's price chart: one series per price column (for a trading card Ungraded, Grade 7, Grade 8, Grade 9, Grade 9.5 and PSA 10; for a video game Loose, Complete, New, Graded, Box and Manual), each a list of dated prices, oldest first, starting wherever PriceCharting's chart starts for that product. Trading cards also carry the PSA and CGC population counts by grade 1 to 10. Look a product up by id, by its pricecharting.com address, or by console and slug. Price data is PriceCharting's; cite it with a link when you display it.",
+        "operationId": "pricecharting-price-history",
+        "parameters": [
+          {
+            "description": "PriceCharting product id from pricecharting-search or pricecharting-console (costs one extra request)",
+            "in": "query",
+            "name": "id",
+            "type": "integer",
+            "x-example": 630417
+          },
+          {
+            "description": "A pricecharting.com/game/<console>/<slug> product address",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.pricecharting.com/game/pokemon-base-set/charizard-4"
+          },
+          {
+            "description": "Console or set slug, used together with slug",
+            "in": "query",
+            "name": "console",
+            "type": "string",
+            "x-example": "pokemon-base-set"
+          },
+          {
+            "description": "Product slug, used together with console",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "charizard-4"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pricecharting.priceHistoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PriceCharting product's monthly price history",
+        "tags": [
+          "pricecharting"
+        ]
+      }
+    },
+    "/pricecharting/product": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one PriceCharting product page: current prices by condition or grade with their latest change, the full price guide, attributes (publisher, release date, card number and similar) and the most recent completed eBay and TCGplayer sales per grade. Look a product up by id, by its pricecharting.com address, or by console and slug. Price data is PriceCharting's; cite it with a link when you display it.",
+        "operationId": "pricecharting-product",
+        "parameters": [
+          {
+            "description": "PriceCharting product id from search or console results; costs one extra request to resolve",
+            "in": "query",
+            "name": "id",
+            "type": "integer",
+            "x-example": 630417
+          },
+          {
+            "description": "Console or set slug (for example pokemon-base-set); use with slug",
+            "in": "query",
+            "name": "console",
+            "type": "string",
+            "x-example": "pokemon-base-set"
+          },
+          {
+            "description": "Product slug from pricecharting.com/game/<console>/<slug>; use with console",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "charizard-4"
+          },
+          {
+            "description": "A pricecharting.com product page address, instead of id or console and slug",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.pricecharting.com/game/pokemon-base-set/charizard-4"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pricecharting.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PriceCharting product's prices and recent sales",
+        "tags": [
+          "pricecharting"
+        ]
+      }
+    },
+    "/pricecharting/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches PriceCharting's price guide (trading cards, video games, comics, coins, Funko Pops, LEGO and more) and returns up to 100 matches: product id, name, console or set, category, image and the loose/ungraded, complete/Grade 9 and new/PSA 10 prices. Narrow by console_uid, drop variants, and sort by popularity, highest price or name. Price data is PriceCharting's; cite it with a link when you display it.",
+        "operationId": "pricecharting-search",
+        "parameters": [
+          {
+            "description": "Search text, 2 to 100 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "charizard"
+          },
+          {
+            "description": "Restrict to one console or set by its console_uid (for example G10623), as returned in search results and by pricecharting-console",
+            "in": "query",
+            "name": "console_uid",
+            "type": "string",
+            "x-example": "G10623"
+          },
+          {
+            "description": "Drop variant printings such as 1st Edition",
+            "in": "query",
+            "name": "exclude_variants",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Ordering; defaults to popularity",
+            "enum": [
+              "popularity",
+              "highest-price",
+              "name"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "highest-price"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pricecharting.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search PriceCharting products",
+        "tags": [
+          "pricecharting"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "pricecharting"
+    }
+  ]
+}

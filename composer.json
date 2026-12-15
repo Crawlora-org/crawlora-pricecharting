@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/pricecharting",
+  "description": "PHP client for Crawlora's hosted PriceCharting API. Access collectible search and details, categories and consoles, price history, and recent movers.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "pricecharting",
+    "pricecharting-api",
+    "pricecharting-scraper",
+    "pricecharting-data",
+    "pricecharting-collectible-search-details",
+    "pricecharting-categories-consoles",
+    "pricecharting-price-history",
+    "pricecharting-recent-movers"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Pricecharting\\": "php/src/Crawlora/Pricecharting/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Pricecharting\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=pricecharting-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-pricecharting",
+    "docs": "https://github.com/Crawlora-org/crawlora-pricecharting/blob/main/php/README.md"
+  }
+}
